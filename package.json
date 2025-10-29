@@ -1,0 +1,69 @@
+{
+  "name": "financial-transaction-processor",
+  "version": "1.1.0",
+  "description": "A module that processes financial transactions and generates summary reports with strict validation and integer-based precision",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "bin": {
+    "financial-processor": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "npm run build:cjs && npm run build:esm",
+    "build:cjs": "tsc -p tsconfig.json",
+    "build:esm": "tsc -p tsconfig.esm.json && cp dist-esm/index.js dist/index.mjs && rm -rf dist-esm",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "dev": "tsc --watch",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build",
+    "cli": "npm run build && node dist/index.js",
+    "interactive": "npm run build && node dist/index.js",
+    "help": "npm run build && node dist/index.js --help"
+  },
+  "keywords": [
+    "financial",
+    "transactions",
+    "banking",
+    "validation",
+    "typescript",
+    "javascript"
+  ],
+  "author": "[Your Name or Team]",
+  "license": "MIT",
+  "files": [
+    "dist/**/*",
+    "README.md"
+  ],
+  "devDependencies": {
+    "@types/jest": "^29.5.5",
+    "@types/node": "^20.6.0",
+    "@typescript-eslint/eslint-plugin": "^6.7.0",
+    "@typescript-eslint/parser": "^6.7.0",
+    "eslint": "^8.49.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.2.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/financial-transaction-processor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/financial-transaction-processor/issues"
+  },
+  "homepage": "https://github.com/your-username/financial-transaction-processor#readme"
+}
